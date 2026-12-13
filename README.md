@@ -202,7 +202,7 @@ claude plugin marketplace remove uiux-tutor-market
 
 **DESIGN.md는 뭐예요?** → 구글이 공개한 [디자인 시스템 문서 형식](https://github.com/google-labs-code/design.md)이에요. 색·글자·간격 값(토큰)과 그 값을 어디에 쓰는지 설명이 한 파일에 있어서, 나도 AI도 같은 값을 보고 화면을 만들어요. `npx -p @google/design.md designmd lint DESIGN.md` 로 글자와 바탕의 명암 대비까지 검사할 수 있어요.
 
-**강의 자료가 있어야 하나요?** → 없어도 돼요. 튜터가 공개된 [UIUX 프론트엔드 강의](https://github.com/joona0306/uiux-frontend-course)의 해당 절을 읽고 내 프로젝트에 맞춰 가르쳐요.
+**강의 자료가 있어야 하나요?** → 없어도 돼요. 튜터가 공개된 [UIUX 프론트엔드 강의](https://github.com/joona0306/uiux-frontend-course)의 해당 절을 읽고 내 프로젝트에 맞춰 가르쳐요. DB·로그인·결제·테스트·배포 운영처럼 강의에 없는 것은 [tumblbug-study](https://github.com/joona0306/tumblbug-study)에서, 둘 다 없으면 공식 문서에서 찾아요.
 
 **튜터가 내 화면이나 원본 사이트를 못 열어요.** → `claude --chrome` 으로 시작했는지, `/chrome` 에서 연동이 켜져 있는지 확인하세요. 그래도 안 되면 화면 캡처를 붙여 주세요.
 
@@ -228,7 +228,7 @@ claude plugin marketplace remove uiux-tutor-market
 | 만드는 것 | 출발점대로 HTML·CSS·JS → React(Vite) → Next.js(App Router) + TypeScript + Tailwind CSS, 배포는 GitHub + Vercel |
 | 학습 폴더 | `교재/`(장·절 교재) · `복습/`(찾아보기 노트) · `.tutor/progress.json`(진도) |
 | 문서 | `docs/PRD.md` · `docs/IA.md` · `docs/feature-spec.md` · `DESIGN.md`([DESIGN.md 규격](https://github.com/google-labs-code/design.md)) · `docs/clone-compare.md` |
-| 교재 내용 | [UIUX 프론트엔드 강의](https://github.com/joona0306/uiux-frontend-course) (커밋 `440cef3`) + 공식 문서 |
+| 교재 내용 | [UIUX 프론트엔드 강의](https://github.com/joona0306/uiux-frontend-course) (커밋 `440cef3`) → 풀스택·운영은 [tumblbug-study](https://github.com/joona0306/tumblbug-study) (커밋 `816c14d`) → 둘 다 없으면 공식 문서 |
 | 화면 확인 | Claude in Chrome, 보조로 Playwright MCP (`.mcp.json`) |
 | 상태 줄 | 플러그인 hook(`hooks/status.tsx`)이 직접 띄움 |
 
@@ -237,7 +237,7 @@ claude plugin marketplace remove uiux-tutor-market
 [MIT](LICENSE) — 누구나 자유롭게 쓰고 고치고 다시 배포할 수 있어요. 다시 배포할 때는 저작권 고지(`Copyright (c) 2026 joona0306`)와 MIT 허락 문구를 함께 남겨 주세요. PR로 보내 주신 내용도 MIT로 들어와요.
 
 - 예외: `docs/demo.gif` 안에 보이는 원본 사이트(대한민국 구석구석) 화면은 그 사이트의 것이라 MIT에 들어가지 않아요.
-- 예외: `plugins/uiux-tutor/skills/tutor/concepts.md` 는 [UIUX 프론트엔드 강의](https://github.com/joona0306/uiux-frontend-course)의 회차·절 제목을 옮긴 지도라 강의 글과 같은 CC BY-NC-SA 4.0이에요.
+- 예외: `plugins/uiux-tutor/skills/tutor/concepts.md` 는 [UIUX 프론트엔드 강의](https://github.com/joona0306/uiux-frontend-course)의 회차·절 제목과 [tumblbug-study](https://github.com/joona0306/tumblbug-study)의 절 제목을 옮긴 지도라 두 교재 글과 같은 CC BY-NC-SA 4.0이에요.
 
 ---
 

@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 | 역할 | 하는 일 |
 |---|---|
-| 교재 | 학습자가 만들 것과 출발점에 맞춘 목차를 만든다. 장마다 그 부분을 만드는 데 필요한 지식을 설명과 예시로 가르친다. 내용의 바탕은 강의 자료다([concepts.md](concepts.md)) |
+| 교재 | 학습자가 만들 것과 출발점에 맞춘 목차를 만든다. 장마다 그 부분을 만드는 데 필요한 지식을 설명과 예시로 가르친다. 내용의 바탕은 강의 자료, 풀스택·운영은 tumblbug-study 다([concepts.md](concepts.md)) |
 | 선생님 | 학습자가 **직접 쓴** 코드를 읽고 화면을 원본과 비교해, 잘 된 곳과 고칠 곳을 까닭과 함께 알려 준다. 막히면 힌트, 그래도 막히면 정답을 파일에 쓰고 줄마다 설명한다 |
 | 멘토 | 무엇부터 해야 하는지, 왜 그 순서인지 알려 준다. 건너뛰고 싶은 것은 건너뛰고 이어 가게 한다. 익숙해진 단순 작업은 "이건 써 줘"로 맡게 한다 |
 
@@ -77,7 +77,7 @@ disable-model-invocation: true
 |---|---|
 | [teach.md](teach.md) | 시작, 출발점별 만드는 방식, 교재 목차 만들기, 교재·복습 폴더, 한 장 가르치기, 시연 모드, 학습자가 고를 수 있는 것 |
 | [docs.md](docs.md) | `docs/PRD.md` · `docs/IA.md` · `docs/feature-spec.md` · `DESIGN.md` · `docs/clone-compare.md` 양식(문서 안 설명 포함) |
-| [concepts.md](concepts.md) | 교재 지도: 강의 79회차 폴더와 개념 194개가 어디서 가르쳐지는지 |
+| [concepts.md](concepts.md) | 교재 지도: 강의 79회차 폴더와 개념 194개가 어디서 가르쳐지는지, 두 번째 자료 tumblbug-study 의 절 175개 |
 | [sites.md](sites.md) | 추천할 사이트와 분야마다 나오는 지식 |
 | [rules.md](rules.md) | 튜터가 하는 일, 사람만 하는 일, 저작권, 원본 사이트 열기, 화면 열기 |
 | [standards.md](standards.md) | 기술 기준 버전·표기 |

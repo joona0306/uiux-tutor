@@ -1,13 +1,14 @@
 # 교재 지도 — 개념과 강의 회차
 
-튜터가 가르칠 때 쓰는 교재 내용의 위치다. 내용은 공개 강의 저장소 [joona0306/uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course) 커밋 `440cef3` 의 회차 README에 있다. 학습자는 강의를 받지 않아도 된다 — 튜터가 그 절을 읽고 학습자 프로젝트에 맞춰 가르친다([teach.md](teach.md) "한 장 가르치기").
+튜터가 가르칠 때 쓰는 교재 내용의 위치다. 내용은 공개 강의 저장소 [joona0306/uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course) 커밋 `440cef3` 의 회차 README에 있다. 강의에 없는 풀스택·운영 지식(DB·인증·결제·테스트·CI/CD·모니터링·실사용자 운영)은 두 번째 자료 [joona0306/tumblbug-study](https://github.com/joona0306/tumblbug-study)에서 찾는다(아래 "두 번째 자료"). 학습자는 강의를 받지 않아도 된다 — 튜터가 그 절을 읽고 학습자 프로젝트에 맞춰 가르친다([teach.md](teach.md) "한 장 가르치기").
 
 ## 읽는 법
 
 - 회차 README 원문 주소: `https://raw.githubusercontent.com/joona0306/uiux-frontend-course/440cef3/<폴더>/README.md` (폴더는 아래 회차 표). 필요한 절만 읽는다(`README:줄` 은 그 커밋 기준 줄 번호, 못 찾으면 절 제목으로).
 - 그 회차의 완성 예제는 같은 폴더 `examples/`, 과제 정답은 `solutions/` 에 있다. 설명에 쓸 짧은 예제가 필요하면 여기서 고른다.
 - 강의 글은 CC BY-NC-SA 4.0, 코드는 MIT다. 설명에 강의 내용을 쓸 때는 "출처: 강의 ○○ (회차 이름)"을 한 줄 붙이고 링크를 단다(`https://github.com/joona0306/uiux-frontend-course/tree/440cef3/<폴더>`).
-- 개념 목록에 없는 지식(예: 지도 API, 로그인 라이브러리)은 공식 문서로 가르친다. 문서 주소는 열어 확인한 것만 쓴다.
+- 찾는 차례: ① 아래 개념 목록(강의) → ② "두 번째 자료"의 절 목록(tumblbug-study) → ③ 공식 문서.
+- 두 자료 모두에 없는 지식(예: 지도 API)은 공식 문서로 가르친다. 문서 주소는 열어 확인한 것만 쓴다.
 - "강의에 설명 없음"인 개념은 공식 문서로 짧게 가르친다.
 
 ## 회차 표 (번호 → 폴더)
@@ -291,3 +292,193 @@
 | ux-plan-doc | UX·기획 | 기획서(소개·사용자·페이지·데이터·하지 않는 것) | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게(양식 `project-plan.md`) |
 | ux-moodboard | UX·기획 | 무드보드·브랜드 형용사 | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게 |
 | tool-github-insights | 도구 | GitHub Insights → Pulse, `merged:` 기간 검색 | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게(`is:pr is:merged` 는 76 README:85, 125) |
+
+## 두 번째 자료 — tumblbug-study (풀스택·운영)
+
+기획부터 디자인·구현·배포·운영까지 따라 하는 교재다. 단계 0 기초 → 1 Linktree 클론(로그인) → 2 Buy Me a Coffee 클론(테스트 결제) → 3 당근마켓 미니(1:N 데이터·검색·이미지 업로드, TypeScript 시작) → 4 텀블벅 MVP(20주: 인터뷰·PRD·Figma·zod·Vitest·Playwright·CI·Sentry·ERD·SQL·트랜잭션·API·Zustand·TanStack Query·결제·웹훅·Vercel CD·Docker+EC2·k6·실사용자 운영·케이스 스터디). 스택은 Next.js + Neon(Postgres) + Drizzle ORM + Better Auth + 토스페이먼츠(테스트 모드) + Vercel. 1~2단계는 JavaScript, 3단계부터 TypeScript.
+
+- 고정된 판: 커밋 `816c14d` (교재 검증 Next.js 16.3.6 — 학습자 버전과 다르면 바뀐 곳은 공식 문서로 확인한다).
+- 교재 원문 주소: `https://raw.githubusercontent.com/joona0306/tumblbug-study/816c14d/docs/<단계>/tutorial/<주차>.html`. 아래 절 목록에서 고른 절(`<details class="step" id="step-n">`)만 읽는다. 각 절은 💡 왜? / 코드 / ✅ 확인하는 법 / 🆘 막혔을 때 차례다.
+- 기획서: `docs/<단계>/PLAN.md`(범위·데이터 구조·완료 기준). 4단계 양식 9개(인터뷰·PRD·ADR·PR 점검표·데이터 모델·장애 회고·운영 일지·케이스 스터디): `docs/04-tumblbug-mvp/templates/`. 튜터 문서 양식([docs.md](docs.md))과 겹치는 PRD는 튜터 양식을 쓰고, 튜터에 없는 양식만 가리킨다.
+- 정답 코드: `projects/<단계>/`. 절 시점의 코드는 아래 표의 태그(git tag)로 본다: `https://github.com/joona0306/tumblbug-study/tree/<태그>/projects/<단계>`. 태그가 비어 있는 절은 코드가 없는 절이다.
+- 글은 CC BY-NC-SA 4.0, 코드는 MIT다. 설명에 쓸 때는 "출처: tumblbug-study <단계> <주차> <절 제목>"을 한 줄 붙이고 링크를 단다(`https://github.com/joona0306/tumblbug-study/blob/816c14d/docs/<단계>/tutorial/<주차>.html`).
+
+### 절 목록 (175절, 커밋 `816c14d` 의 `<summary>` 에서 뽑음)
+
+| 단계 | 주차 | 절 | 제목 | 태그 |
+|---|---|---|---|---|
+| 00-foundations | week1 | #step-1 | 개발 도구 3개 설치하기 |  |
+| 00-foundations | week1 | #step-2 | 웹은 어떻게 동작하나 |  |
+| 00-foundations | week1 | #step-3 | 터미널 기본 명령어 |  |
+| 00-foundations | week1 | #step-4 | HTML: 페이지의 뼈대 만들기 | `foundations-html` |
+| 00-foundations | week1 | #step-5 | CSS: 페이지에 옷 입히기 | `foundations-css` |
+| 00-foundations | week2 | #step-1 | JavaScript 핵심 문법 (터미널에서 실행) | `foundations-js-practice` |
+| 00-foundations | week2 | #step-2 | 브라우저의 JavaScript: 버튼이 동작하게 만들기 | `foundations-js` |
+| 00-foundations | week2 | #step-3 | JSX 읽는 법 (1단계 미리보기) | `linktree-week3-step3` |
+| 00-foundations | week2 | #step-4 | Git으로 저장 기록 남기기 |  |
+| 00-foundations | week2 | #step-5 | GitHub에 올리기 |  |
+| 00-foundations | week2 | #step-6 | Vercel로 첫 배포 + 1단계 준비 |  |
+| 01-linktree-clone | week1 | #step-1 | 경쟁 서비스 3개 직접 써보기 |  |
+| 01-linktree-clone | week1 | #step-2 | 문제 정의와 기능 목록 정리하기 |  |
+| 01-linktree-clone | week1 | #step-3 | 와이어프레임 3장 그리기 |  |
+| 01-linktree-clone | week1 | #step-4 | 디자인 결정: 색·글꼴·모양 정하기 |  |
+| 01-linktree-clone | week1 | #step-5 | 데이터 구조 초안 + 개념 ERD 그리기 |  |
+| 01-linktree-clone | week2 | #step-1 | Next.js 프로젝트 만들기 |  |
+| 01-linktree-clone | week2 | #step-2 | Neon DB 만들고 연결하기 | `linktree-week2-step2` |
+| 01-linktree-clone | week2 | #step-3 | 로그인 설정 + 테이블 만들기 | `linktree-week2-step3` |
+| 01-linktree-clone | week2 | #step-4 | 회원가입·로그인 화면 만들기 | `linktree-week2-step4` |
+| 01-linktree-clone | week2 | #step-5 | 로그인하지 않은 사람 막기 | `linktree-week2-step5` |
+| 01-linktree-clone | week3 | #step-1 | 링크 추가하고 목록 보기 | `linktree-week3-step1` |
+| 01-linktree-clone | week3 | #step-2 | 링크 수정하고 삭제하기 | `linktree-week3-step2` |
+| 01-linktree-clone | week3 | #step-3 | 공개 페이지 만들기 (/사용자이름) | `linktree-week3-step3` |
+| 01-linktree-clone | week3 | #step-4 | 로그아웃 | `linktree-week3-step4` |
+| 01-linktree-clone | week3 | #step-5 | SQL 기초 미니 수업: Drizzle 코드는 DB에서 무엇이 되나 | `linktree-week3-step5` |
+| 01-linktree-clone | week4 | #step-1 | 배포 준비 코드 | `linktree-week4-step1` |
+| 01-linktree-clone | week4 | #step-2 | GitHub에 코드 올리기 |  |
+| 01-linktree-clone | week4 | #step-3 | 개발용 DB와 운영용 DB 나누기 |  |
+| 01-linktree-clone | week4 | #step-4 | Vercel로 배포하기 |  |
+| 01-linktree-clone | week4 | #step-5 | 사용량 측정: 방문 수와 성공 지표 | `linktree-week4-step2` |
+| 01-linktree-clone | week4 | #step-6 | 운영 루프: 로그 보기, 두 DB 확인 |  |
+| 01-linktree-clone | week4 | #step-7 | 사용성 테스트 + 접근성 점검 |  |
+| 01-linktree-clone | week4 | #step-8 | 지표 기반으로 개선 1개 하기 |  |
+| 02-buy-me-a-coffee-clone | week1 | #step-1 | 경쟁 서비스 3개 써보기 |  |
+| 02-buy-me-a-coffee-clone | week1 | #step-2 | 문제·범위·성공 지표 |  |
+| 02-buy-me-a-coffee-clone | week1 | #step-3 | 와이어프레임 + 결제 흐름 설계 |  |
+| 02-buy-me-a-coffee-clone | week1 | #step-4 | 디자인 결정 재사용하기 |  |
+| 02-buy-me-a-coffee-clone | week1 | #step-5 | 1단계 코드를 가져와 새 프로젝트 시작 | `coffee-week1-step1` |
+| 02-buy-me-a-coffee-clone | week1 | #step-6 | 크리에이터 소개 + 공개 프로필 (표에 칸 추가하기) | `coffee-week1-step2` |
+| 02-buy-me-a-coffee-clone | week2 | #step-1 | 후원(support) 표 만들기 | `coffee-week2-step1` |
+| 02-buy-me-a-coffee-clone | week2 | #step-2 | 결제 요청 + 결제위젯 | `coffee-week2-step2` |
+| 02-buy-me-a-coffee-clone | week2 | #step-3 | 서버에서 결제 승인하기 | `coffee-week2-step3` |
+| 02-buy-me-a-coffee-clone | week2 | #step-4 | 결제 실패·취소 처리 | `coffee-week2-step4` |
+| 02-buy-me-a-coffee-clone | week3 | #step-1 | 공개 페이지에 후원 내역 보여주기 | `coffee-week3-step1` |
+| 02-buy-me-a-coffee-clone | week3 | #step-2 | 크리에이터 대시보드: 합계와 받은 후원 | `coffee-week3-step2` |
+| 02-buy-me-a-coffee-clone | week3 | #step-3 | 내 서비스 공격해보기 |  |
+| 02-buy-me-a-coffee-clone | week4 | #step-1 | 배포 준비 (1단계에서 가져온 것 확인) |  |
+| 02-buy-me-a-coffee-clone | week4 | #step-2 | Vercel 배포 (환경 변수 5개) |  |
+| 02-buy-me-a-coffee-clone | week4 | #step-3 | 테스트 결제 10회 — 성공도, 실패도 일부러 |  |
+| 02-buy-me-a-coffee-clone | week4 | #step-4 | 측정과 실패 추적 (운영 루프) | `coffee-week4-step1` |
+| 02-buy-me-a-coffee-clone | week4 | #step-5 | 사용성 테스트 + 접근성 점검 |  |
+| 02-buy-me-a-coffee-clone | week4 | #step-6 | 지표 기반 개선 1개 |  |
+| 03-marketplace-clone | week1 | #step-1 | 경쟁 서비스 3개 써보기 |  |
+| 03-marketplace-clone | week1 | #step-2 | 문제·범위·성공 지표 |  |
+| 03-marketplace-clone | week1 | #step-3 | 와이어프레임 + 관계도 |  |
+| 03-marketplace-clone | week1 | #step-4 | 디자인: 작은 카드 안의 위계 |  |
+| 03-marketplace-clone | week1 | #step-5 | 1단계 코드 가져와 시작하기 | `market-week1-step1` |
+| 03-marketplace-clone | week1 | #step-6 | JavaScript → TypeScript 전환 | `market-week1-step2` |
+| 03-marketplace-clone | week1 | #step-7 | 판매자 연락 방법 칸 (TypeScript로 첫 기능) | `market-week1-step3` |
+| 03-marketplace-clone | week2 | #step-1 | 상품 표와 상품 규칙 (타입으로 제한하기) | `market-week2-step1` |
+| 03-marketplace-clone | week2 | #step-2 | 사진 업로드 + 상품 등록 + 상세 페이지 | `market-week2-step2` |
+| 03-marketplace-clone | week2 | #step-3 | 상품 목록 (첫 화면) | `market-week2-step3` |
+| 03-marketplace-clone | week2 | #step-4 | 수정·삭제 (본인만, 옛 사진 정리) | `market-week2-step4` |
+| 03-marketplace-clone | week3 | #step-1 | 제목 검색 | `market-week3-step1` |
+| 03-marketplace-clone | week3 | #step-2 | 카테고리·판매중 필터 | `market-week3-step2` |
+| 03-marketplace-clone | week3 | #step-3 | 판매 상태 변경 (판매중 ↔ 거래완료) | `market-week3-step3` |
+| 03-marketplace-clone | week3 | #step-4 | 연락 방법은 로그인한 사람에게만 | `market-week3-step4` |
+| 03-marketplace-clone | week3 | #step-5 | 내 판매 상품 | `market-week3-step5` |
+| 03-marketplace-clone | week4 | #step-1 | 운영용 저장소 나누기 (DB와 사진) |  |
+| 03-marketplace-clone | week4 | #step-2 | Vercel 배포 |  |
+| 03-marketplace-clone | week4 | #step-3 | 측정: 거래완료율 | `market-week4-step1` |
+| 03-marketplace-clone | week4 | #step-4 | 운영 루프: 고아 사진 점검과 저장 용량 | `market-week4-step1` |
+| 03-marketplace-clone | week4 | #step-5 | 사용성 테스트 + 접근성 점검 | `market-week4-step1` |
+| 03-marketplace-clone | week4 | #step-6 | 개선 1개 + 4단계(텀블벅) 준비 |  |
+| 04-tumblbug-mvp | week1 | #step-1 | 경쟁 서비스 분석 (텀블벅·와디즈·킥스타터) |  |
+| 04-tumblbug-mvp | week1 | #step-2 | 인터뷰 준비: 누구를, 무엇을 물을까 |  |
+| 04-tumblbug-mvp | week1 | #step-3 | 인터뷰 하기와 기록 |  |
+| 04-tumblbug-mvp | week1 | #step-4 | 인사이트로 정리하기 |  |
+| 04-tumblbug-mvp | week2 | #step-1 | PRD 쓰기 |  |
+| 04-tumblbug-mvp | week2 | #step-2 | 결정 기록(ADR) 시작하기 |  |
+| 04-tumblbug-mvp | week2 | #step-3 | 개념 ERD: 명사에서 개체 찾기 |  |
+| 04-tumblbug-mvp | week2 | #step-4 | 상태 전이도 |  |
+| 04-tumblbug-mvp | week3 | #step-1 | 사용자 흐름도 (창작자·후원자·관리자) |  |
+| 04-tumblbug-mvp | week3 | #step-2 | 와이어프레임 (저해상도) |  |
+| 04-tumblbug-mvp | week3 | #step-3 | 화면-데이터 매핑표 — 빠진 데이터 찾기 |  |
+| 04-tumblbug-mvp | week4 | #step-1 | 토큰: 색·글자·간격·모서리 |  |
+| 04-tumblbug-mvp | week4 | #step-2 | 아이콘과 상태별 컴포넌트 |  |
+| 04-tumblbug-mvp | week4 | #step-3 | 시안 (모바일 먼저 + 데스크톱) |  |
+| 04-tumblbug-mvp | week4 | #step-4 | 클릭 프로토타입과 사용성 테스트 3명 |  |
+| 04-tumblbug-mvp | week5 | #step-1 | 프로젝트 만들기 + Figma 토큰을 CSS 변수로 | `tumblbug-week5-step1` |
+| 04-tumblbug-mvp | week5 | #step-2 | 디자인 시스템 컴포넌트 (Button · Badge · ProgressBar · Chip · Field) | `tumblbug-week5-step2` |
+| 04-tumblbug-mvp | week5 | #step-3 | zod 로 환경 변수 검사 + Vitest 단위 테스트 | `tumblbug-week5-step3` |
+| 04-tumblbug-mvp | week5 | #step-4 | Playwright 흐름 테스트 (휴대폰·데스크톱) | `tumblbug-week5-step4` |
+| 04-tumblbug-mvp | week5 | #step-5 | GitHub Actions CI + PR 템플릿 | `tumblbug-week5-step5` |
+| 04-tumblbug-mvp | week5 | #step-6 | Sentry 에러 모니터링 | `tumblbug-week5-step6` |
+| 04-tumblbug-mvp | week5 | #step-7 | 상태 관리 지도 (어떤 값을 어디에 둘까) | `tumblbug-week5-step7` |
+| 04-tumblbug-mvp | week5 | #step-8 | 첫 CI 실패 고치기 — 글꼴을 npm 패키지로 | `tumblbug-week5-step8` |
+| 04-tumblbug-mvp | week6 | #step-1 | DB 연결: 표준 드라이버 pg + CI 의 테스트용 PostgreSQL | `tumblbug-week8-step1` |
+| 04-tumblbug-mvp | week6 | #step-2 | 물리 ERD: 표·칸·키·규칙을 코드로 | `tumblbug-week6-step2` |
+| 04-tumblbug-mvp | week6 | #step-3 | DB 규칙이 정말 막는지 테스트 (끝나면 되돌리기) | `tumblbug-week6-step3` |
+| 04-tumblbug-mvp | week6 | #step-4 | 시드 데이터 (예시 데이터 넣기) | `tumblbug-week6-step4` |
+| 04-tumblbug-mvp | week6 | #step-5 | SQL 을 직접 써 보기 → Drizzle 함수로 (+ 시간대 함정) | `tumblbug-week6-step5` |
+| 04-tumblbug-mvp | week6 | #step-6 | 인덱스와 실행 계획 (EXPLAIN ANALYZE) | `tumblbug-week6-step6` |
+| 04-tumblbug-mvp | week6 | #step-7 | 트랜잭션: 조건부 차감 · 원자성 · 동시성 | `tumblbug-week6-step7` |
+| 04-tumblbug-mvp | week7 | #step-1 | 회원가입 · 로그인 · 로그아웃 | `tumblbug-week6-step1` |
+| 04-tumblbug-mvp | week7 | #step-2 | proxy.ts 로 로그인이 필요한 주소 막기 | `tumblbug-week7-step2` |
+| 04-tumblbug-mvp | week7 | #step-3 | 프로젝트 만들기·수정 (zod 검사 + 사진 업로드) | `tumblbug-week7-step3` |
+| 04-tumblbug-mvp | week7 | #step-4 | 프로젝트 등록·수정 흐름 테스트 | `tumblbug-week7-step4` |
+| 04-tumblbug-mvp | week8 | #step-1 | 모금 상태 순수 함수 getProjectStatus + 경계값 테스트 | `tumblbug-week8-step1` |
+| 04-tumblbug-mvp | week8 | #step-2 | 리워드 추가·수정·삭제 | `tumblbug-week8-step2` |
+| 04-tumblbug-mvp | week8 | #step-3 | 목록·상세 조회 — 상태를 SQL 로, 함수와 같은 규칙으로 | `tumblbug-week8-step3` |
+| 04-tumblbug-mvp | week8 | #step-4 | 홈·목록·상세 화면 (Figma M01·M02·M03·D02) | `tumblbug-week8-step4` |
+| 04-tumblbug-mvp | week8 | #step-5 | 둘러보기 흐름 테스트 + 테스트 안정화 | `tumblbug-week8-step5` |
+| 04-tumblbug-mvp | week9 | #step-1 | GET /api/projects — 응답 규칙 · 커서 페이지네이션 · 캐시 | `tumblbug-week9-step1` |
+| 04-tumblbug-mvp | week9 | #step-2 | 요청 수 제한 (429 Too Many Requests) | `tumblbug-week9-step2` |
+| 04-tumblbug-mvp | week9 | #step-3 | TanStack Query 로 무한 스크롤 | `tumblbug-week9-step3` |
+| 04-tumblbug-mvp | week9 | #step-4 | API·무한 스크롤 흐름 테스트 + 테스트 간섭 없애기 | `tumblbug-week9-step4` |
+| 04-tumblbug-mvp | week10 | #step-1 | 후원 스토어와 단계 규칙 | `tumblbug-week10-step1` |
+| 04-tumblbug-mvp | week10 | #step-2 | 세 단계 화면과 건너뛰기 막기 | `tumblbug-week10-step2` |
+| 04-tumblbug-mvp | week10 | #step-3 | 결제 직전 서버 검사: 총액은 서버가 다시 계산 | `tumblbug-week10-step3` |
+| 04-tumblbug-mvp | week10 | #step-4 | 여러 단계 후원 흐름 테스트 (Playwright) | `tumblbug-week10-step4` |
+| 04-tumblbug-mvp | week11 | #step-1 | 결제 시작: 결제 대기 후원 + 결제위젯 | `tumblbug-week11-step1` |
+| 04-tumblbug-mvp | week11 | #step-2 | 결제 승인: 주문 선점 + 조건부 차감 → 토스 승인 → 결과 반영 | `tumblbug-week11-step2` |
+| 04-tumblbug-mvp | week11 | #step-3 | 토스 웹훅: 돌아오지 못한 결제 마무리하기 | `tumblbug-week11-step3` |
+| 04-tumblbug-mvp | week11 | #step-4 | 내 후원 내역 (/me/fundings) | `tumblbug-week11-step4` |
+| 04-tumblbug-mvp | week11 | #step-5 | 결제 흐름 테스트 | `tumblbug-week11-step5` |
+| 04-tumblbug-mvp | week12 | #step-1 | 찜 API: GET · POST · DELETE | `tumblbug-week12-step1` |
+| 04-tumblbug-mvp | week12 | #step-2 | 찜 버튼: 낙관적 업데이트와 되돌리기 + 토스트 | `tumblbug-week12-step2` |
+| 04-tumblbug-mvp | week12 | #step-3 | 내 찜 (/me/likes) | `tumblbug-week12-step3` |
+| 04-tumblbug-mvp | week12 | #step-4 | 창작자 스튜디오: 새 후원 자동 확인 + 토스트 중복 버그 | `tumblbug-week12-step4` |
+| 04-tumblbug-mvp | week12 | #step-5 | 흐름 테스트 + 운영 빌드에서만 나는 문제 (prefetch) | `tumblbug-week12-step5` |
+| 04-tumblbug-mvp | week13 | #step-1 | 창작자 대시보드: 숫자는 저장하지 않고 SQL 로 계산 | `tumblbug-week13-step1` |
+| 04-tumblbug-mvp | week13 | #step-2 | 관리자 화면: 숨기기와 결제 실패 목록 | `tumblbug-week13-step2` |
+| 04-tumblbug-mvp | week13 | #step-3 | 예약 작업: 매일 밤 서버가 스스로 하는 뒷정리 (Vercel Cron) | `tumblbug-week13-step3` |
+| 04-tumblbug-mvp | week13 | #step-4 | 로딩·빈 화면·에러·404 | `tumblbug-week13-step4` |
+| 04-tumblbug-mvp | week13 | #step-5 | 흐름 테스트 + 스트리밍 404 함정 (라우트 그룹) | `tumblbug-week13-step5` |
+| 04-tumblbug-mvp | week14 | #step-1 | 배포 준비: Vercel 자동 배포 끄기 · 상태 확인 주소 · 연기 테스트 | `tumblbug-week14-step1` |
+| 04-tumblbug-mvp | week14 | #step-2 | 파이프라인 파일 (cd.yml) 읽기 | `tumblbug-week14-step3` |
+| 04-tumblbug-mvp | week14 | #step-3 | Neon · Vercel 설정 |  |
+| 04-tumblbug-mvp | week14 | #step-4 | GitHub 설정과 스위치 |  |
+| 04-tumblbug-mvp | week14 | #step-5 | 첫 파이프라인 돌리기 |  |
+| 04-tumblbug-mvp | week15 | #step-1 | 퍼널 기록 — 어디서 가장 많이 포기하나 | `tumblbug-week15-step1` |
+| 04-tumblbug-mvp | week15 | #step-2 | 운영 점검 — 데이터가 조용히 어긋나지 않았나 | `tumblbug-week15-step2` |
+| 04-tumblbug-mvp | week15 | #step-3 | 매일 아침 자동 점검 (운영 DB) | `tumblbug-week15-step3` |
+| 04-tumblbug-mvp | week15 | #step-4 | Sentry 알림 — 새 에러가 생기면 메일 |  |
+| 04-tumblbug-mvp | week15 | #step-5 | 가동 감시 — 사이트가 안 열리면 메일 |  |
+| 04-tumblbug-mvp | week15 | #step-6 | 백업·복구 연습 — "지웠다"를 되돌릴 수 있나 |  |
+| 04-tumblbug-mvp | week15 | #step-7 | 토스 웹훅 등록 (알려진 한계 포함) |  |
+| 04-tumblbug-mvp | week16 | #step-1 | Docker 준비 (Windows 10·11) |  |
+| 04-tumblbug-mvp | week16 | #step-2 | 앱을 이미지로 만드는 순서표 (Dockerfile) | `week16-step1` |
+| 04-tumblbug-mvp | week16 | #step-3 | 내 컴퓨터에서 띄워 보기 (docker compose) | `week16-step1` |
+| 04-tumblbug-mvp | week16 | #step-4 | AWS 요금 안전장치 (서버를 만들기 전에) |  |
+| 04-tumblbug-mvp | week16 | #step-5 | EC2 서버 만들기 + 고정 IP |  |
+| 04-tumblbug-mvp | week16 | #step-6 | 서버 준비와 HTTPS | `week16-step3` |
+| 04-tumblbug-mvp | week16 | #step-7 | 자동 배포: 이미지 → GHCR → 서버에서 바꿔 끼우기 | `week16-step3` |
+| 04-tumblbug-mvp | week16 | #step-8 | 롤백 연습 |  |
+| 04-tumblbug-mvp | week16 | #step-9 | 부하 테스트 — 남은 1개를 50명이 동시에 | `week16-step4` |
+| 04-tumblbug-mvp | week16 | #step-10 | 실습 후 정리 (반드시) |  |
+| 04-tumblbug-mvp | week17 | #step-1 | 실제 사람을 받기 전에 필요한 세 가지 (코드) | `week17-step1` |
+| 04-tumblbug-mvp | week17 | #step-2 | 의견 보내기 — Google 설문지 |  |
+| 04-tumblbug-mvp | week17 | #step-3 | 운영 시작 전 점검과 초대 |  |
+| 04-tumblbug-mvp | week17 | #step-4 | 2주 동안 쌓이는 것 [가상 사례] | `week17-step2` |
+| 04-tumblbug-mvp | week18 | #step-1 | 숫자 — 단계 개수로 보면 속는다 | `week18-step1` |
+| 04-tumblbug-mvp | week18 | #step-2 | 말 — 비슷한 것끼리 묶고, 코드로 확인하기 |  |
+| 04-tumblbug-mvp | week18 | #step-3 | 줄 세우기 — 영향 · 확신 · 노력, 그리고 성공 기준 |  |
+| 04-tumblbug-mvp | week18 | #step-4 | 장애 회고 1건 |  |
+| 04-tumblbug-mvp | week19 | #step-1 | 개선 ①: 테스트 먼저 쓰기 | `week19-step1` |
+| 04-tumblbug-mvp | week19 | #step-2 | 개선 ①: 고치기 — 칸마다 이유, 첫 틀린 칸으로 | `week19-step1` |
+| 04-tumblbug-mvp | week19 | #step-3 | 개선 ②: 운영 점검에 배송지 통과율 | `week19-step1` |
+| 04-tumblbug-mvp | week19 | #step-4 | PR → CI → CD, 그리고 재측정 |  |
+| 04-tumblbug-mvp | week20 | #step-1 | 접근성: 재고, 고치고, 다시 재기 | `week20-step1` |
+| 04-tumblbug-mvp | week20 | #step-2 | 운영 종료 — 약속 지키기 | `week20-step1` |
+| 04-tumblbug-mvp | week20 | #step-3 | 완료 기준 점검 |  |
+| 04-tumblbug-mvp | week20 | #step-4 | 케이스 스터디 쓰기 |  |
