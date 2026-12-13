@@ -10,6 +10,7 @@
   "title": "대한민국 구석구석 클론",
   "kind": "clone",
   "start": "react",
+  "mode": "학습",
   "site": {
     "name": "대한민국 구석구석",
     "url": "https://korean.visitkorea.or.kr",
@@ -29,29 +30,32 @@
     { "name": "기획", "features": [], "status": "done" },
     { "name": "준비", "features": [], "status": "done" },
     { "name": "디자인 시스템", "features": [], "status": "done" },
-    { "name": "머리글·푸터", "features": ["F1", "F2"], "status": "doing", "pieces": ["F1 로고와 메뉴"] },
+    { "name": "머리글·푸터", "features": ["F1", "F2"], "status": "doing", "pieces": ["1절 로고와 메뉴"] },
     { "name": "배포", "features": ["F18"], "status": "todo" }
   ],
   "current": 3,
   "features": { "done": 1, "total": 18 },
   "learned": ["터미널", "npm", "JSX", "컴포넌트", "flex"],
   "tutor_wrote": [],
-  "skipped": []
+  "skipped": [],
+  "compare_to": null
 }
 ```
 
 ## 항목
 
 - `title`: 상태 줄에 보일 이름(클론이면 "원본 이름 클론", 내 주제면 가상 이름).
-- `kind`: `"clone"` | `"own"`. `start`: 출발점 `"html"` | `"js"` | `"react"` | `"next"` ([teach.md](teach.md) 1번).
+- `kind`: `"clone"` | `"own"`(추천으로 고른 것도 둘 중 하나). `start`: 출발점 `"html"` | `"js"` | `"react"` | `"next"` ([teach.md](teach.md) 1번).
+- `mode`: `"학습"`(기본, 없으면 학습) | `"시연"`. 시연이면 `다음` 에 튜터가 다음 절 정답을 구현한다([teach.md](teach.md) 4번 "시연 모드").
 - `site`: 클론만. `terms` 는 약관 확인 한 줄([rules.md](rules.md) "저작권"), `clone_name` 은 화면에 쓰는 가상 이름. 내 주제면 `null`.
 - `project_dir`: 학습 폴더 **안에** 만든 프로젝트 폴더. 학습 폴더에는 `.tutor/` 가 있어 `create-next-app` 이 그 자리에는 만들지 못하고, 진도 파일이 저장소에 섞이지 않게 하려는 것이다. 명령은 이 폴더에서 친다.
 - `docs`: 문서 위치(`project_dir` 안, `DESIGN.md` 는 맨 위). 없는 문서는 빼 둔다.
-- `chapters`: 교재 목차([teach.md](teach.md) 3번) 순서대로. `features` 는 기능명세서 번호, `status`: `todo` | `doing` | `done` | `skipped`, `pieces`: 끝낸 조각.
+- `chapters`: 교재 목차([teach.md](teach.md) 3번) 순서대로. `features` 는 기능명세서 번호, `status`: `todo` | `doing` | `done` | `skipped`, `pieces`: 끝낸 절(`"1절 색"`).
 - `current`: 지금 장의 `chapters` 번호(0부터).
 - `features`: 기능명세서 기능 수(`total`)와 ✅ 수(`done`).
 - `learned`: 설명한 지식 이름. 여기 있으면 다시 설명하지 않는다.
-- `tutor_wrote`: "이건 써 줘"나 건너뛰기로 튜터가 쓴 조각. `skipped`: 건너뛴 장·조각.
+- `tutor_wrote`: "이건 써 줘"나 건너뛰기로 튜터가 쓴 절. `skipped`: 건너뛴 장·절.
+- `compare_to`: 다 만든 완성본이 따로 있을 때의 비교 대상. `{ "url": "배포 주소", "code": "완성본 코드 폴더(학습 폴더 기준 경로)", "analysis": "분석 문서", "note": "한 줄" }`. 봐 주기의 화면 비교와 시연 모드 정답의 기준이 된다. 없으면 `null`(클론은 `site.url` 이 비교 대상).
 
 ## 첫 줄과 상태 줄
 
