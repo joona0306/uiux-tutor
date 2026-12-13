@@ -31,7 +31,7 @@ disable-model-invocation: true
 ```
 학습 폴더/
 ├─ .tutor/progress.json          진도 파일
-├─ 교재/<장>장-<이름>/            장 목차 README + <번호>절-<이름>/README.md (설명·따라 하기·완료 기준)
+├─ 교재/<장>장-<이름>/            장 목차 README + <번호>절-<이름>/README.md (설명·따라 하기·튜터가 확인하는 것)
 ├─ 복습/                          README(장 목록) + <장>장-<이름>.md (한 줄 뜻·쓴 곳·교재 링크)
 └─ <project_dir>/                 docs/(PRD·IA·기능명세서) · DESIGN.md · 코드
 ```
