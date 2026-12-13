@@ -76,15 +76,21 @@
 
 ## 2. 설치 (처음 한 번)
 
-터미널에 한 줄씩 입력하세요.
+터미널에 세 줄을 차례로 한 줄씩 입력하세요.
 
 ```bash
 claude plugin marketplace add joona0306/uiux-tutor
 ```
 
 ```bash
+claude plugin marketplace update uiux-tutor-market
+```
+
+```bash
 claude plugin install uiux-tutor@uiux-tutor-market
 ```
+
+> 둘째 줄을 빼먹지 마세요. 전에 한 번이라도 마켓플레이스를 등록한 컴퓨터(튜터를 지울 때 둘째 줄 등록 삭제를 안 한 경우 포함)에서는, 첫 줄이 "already on disk" 라고만 하고 새로 받아 오지 않아요. 그러면 그때 받아 둔 예전 버전(예: 2.x)이 설치돼요. 처음 등록하는 컴퓨터에서는 둘째 줄이 해도 그만인 일이라 늘 함께 입력해요.
 
 그다음 Chrome 연동을 켜요.
 
@@ -172,7 +178,7 @@ claude plugin disable uiux-tutor
 claude plugin enable uiux-tutor
 ```
 
-삭제는 두 명령을 차례로 한 번씩 입력해요. 첫 줄은 튜터를 지우고, 둘째 줄은 튜터를 받아 오던 곳(마켓플레이스) 등록을 지워요. 둘째 줄을 안 해도 튜터는 지워져요. 나중에 다시 설치할 생각이면 둘째 줄은 하지 않아도 돼요.
+삭제는 두 명령을 차례로 한 번씩 입력해요. 첫 줄은 튜터를 지우고, 둘째 줄은 튜터를 받아 오던 곳(마켓플레이스) 등록을 지워요. 둘째 줄을 안 해도 튜터는 지워져요. 둘째 줄을 안 했다면 다시 설치할 때 [2. 설치](#2-설치-처음-한-번)의 세 줄을 모두 입력해야 최신 버전이 깔려요.
 
 ```bash
 claude plugin uninstall uiux-tutor
@@ -196,9 +202,11 @@ claude plugin marketplace remove uiux-tutor-market
 
 **튜터가 내 화면이나 원본 사이트를 못 열어요.** → `claude --chrome` 으로 시작했는지, `/chrome` 에서 연동이 켜져 있는지 확인하세요. 그래도 안 되면 화면 캡처를 붙여 주세요.
 
+**설치했는데 예전 버전(2.x)이 깔려요.** → 마켓플레이스가 예전에 받아 둔 그대로라서예요. `claude plugin marketplace update uiux-tutor-market` → `claude plugin update uiux-tutor@uiux-tutor-market` 을 차례로 입력하고 Claude Code를 다시 열어요. `claude plugin list` 의 Version 이 최신인지 확인해요.
+
 **`/uiux-tutor:tutor` 가 안 보여요.** → `claude plugin list` 로 설치를 확인하세요. 꺼져 있으면 `claude plugin enable uiux-tutor` 를 입력하고 `/reload-plugins` 를 하거나 다시 여세요.
 
-**튜터가 git push나 배포도 하나요?** → 아니요. 커밋·push·GitHub 저장소와 이슈 만들기·배포·가입·키 발급은 내가 해요. 튜터는 명령과 뜻을 설명해요.
+**튜터가 git push나 배포도 하나요?** → 아니요. 커밋·push·GitHub 저장소와 이슈 만들기·배포·가입·키 발급은 내가 해요. 튜터는 명령과 뜻을 설명해요. 시연 모드에서는 튜터가 절마다 커밋까지 하지만, push·배포는 그때도 내가 해요.
 
 ## 8. 꼭 지켜요
 
@@ -214,6 +222,7 @@ claude plugin marketplace remove uiux-tutor-market
 |---|---|
 | 형태 | Claude Code 플러그인 (skills · hooks) |
 | 만드는 것 | 출발점대로 HTML·CSS·JS → React(Vite) → Next.js(App Router) + TypeScript + Tailwind CSS, 배포는 GitHub + Vercel |
+| 학습 폴더 | `교재/`(장·절 교재) · `복습/`(찾아보기 노트) · `.tutor/progress.json`(진도) |
 | 문서 | `docs/PRD.md` · `docs/IA.md` · `docs/feature-spec.md` · `DESIGN.md`([DESIGN.md 규격](https://github.com/google-labs-code/design.md)) · `docs/clone-compare.md` |
 | 교재 내용 | [UIUX 프론트엔드 강의](https://github.com/joona0306/uiux-frontend-course) (커밋 `440cef3`) + 공식 문서 |
 | 화면 확인 | Claude in Chrome, 보조로 Playwright MCP (`.mcp.json`) |
