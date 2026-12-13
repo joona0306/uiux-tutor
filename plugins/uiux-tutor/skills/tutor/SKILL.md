@@ -67,7 +67,7 @@ disable-model-invocation: true
 |---|---|
 | 시작, 사이트 이름, 만들고 싶은 것, 추천해 줘 | [teach.md](teach.md) 1~3번 ([sites.md](sites.md)) |
 | 다음, 봐 줘 | 학습 모드: 지금 절 봐 주기 → 다음 절. 시연 모드: 다음 절 정답 구현 ([teach.md](teach.md) 4번) |
-| 시연 모드, 학습 모드 | 진도 파일 `mode` 를 바꾸고 한 줄로 알린다 ([teach.md](teach.md) 5번) |
+| 시연 모드, 학습 모드, 완성본은 … 에 있어 | 진도 파일 `mode`·`compare_to` 를 바꾸고 한 줄로 알린다 ([teach.md](teach.md) 5번) |
 | 힌트, 정답 보여 줘, 이건 써 줘, 건너뛰기, 문제 내 줘, 정리해 줘, 상태, 목차 바꾸기, 모르는 말 | [teach.md](teach.md) 5번 |
 | 확인해 줘(외부 서비스 화면) | [rules.md](rules.md) "외부 서비스" |
 
