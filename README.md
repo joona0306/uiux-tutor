@@ -18,6 +18,7 @@
 ```
 학습 폴더/
 ├─ .tutor/progress.json      진도 파일
+├─ .tutor/절-나누기.md        완성본이 있을 때: 절마다 옮길 파일·줄과 중간 코드 (목차 분석)
 ├─ 교재/                      교재 읽는 법 + <장>장-<이름>/(장 목차 + 절마다 개념 · 따라 하기, 예: 교재/2장-디자인-시스템/1절-색/)
 ├─ CLAUDE.md                  이 학습의 지침 (다른 PC에서도 이어지게)
 ├─ 복습/                      장마다 한 파일: 배운 것의 한 줄 뜻·쓴 곳·교재 링크
@@ -121,7 +122,7 @@ claude plugin install uiux-tutor@uiux-tutor-market
 | `건너뛰기` | 이 절·장을 넘어가요. 뒤에서 필요하면 튜터가 최소한으로 채워요 |
 | `문제 내 줘` | 배운 것으로 문제 하나, 답과 설명 |
 | `정리해 줘` | 배운 것을 `복습/` 노트에 정리 |
-| `완성본은 ../my-site 에 있어` | 다 만든 완성본이 있을 때 위치를 알려요. 튜터가 그 코드·사진·글을 정답 기준으로 써요(화면 어디에도 쓰지 않는 코드는 빼고) |
+| `완성본은 ../my-site 에 있어` | 다 만든 완성본이 있을 때 위치를 알려요. 튜터가 그 코드·사진·글을 정답 기준으로 써요(화면 어디에도 쓰지 않는 코드는 빼고). 목차를 짤 때 분석한 절 나누기는 `.tutor/절-나누기.md` 에 남겨, 다른 PC에서도 같은 나누기로 이어 가요 |
 | `상태` | 교재 목차(장마다 끝낸 절·남은 절)와 지금 위치 |
 | `목차 바꾸기` | 장을 빼거나 더하거나 순서 바꾸기 |
 | `확인해 줘` | Vercel·DB 같은 외부 서비스 화면이 안내와 다를 때, 지금 공식 문서로 다시 안내 |
@@ -220,7 +221,7 @@ claude plugin marketplace remove uiux-tutor-market
 |---|---|
 | 형태 | Claude Code 플러그인 (skills · hooks) |
 | 만드는 것 | 출발점대로 HTML·CSS·JS → React(Vite) → Next.js(App Router) + TypeScript + Tailwind CSS, 배포는 GitHub + Vercel |
-| 학습 폴더 | `교재/`(장·절 교재) · `복습/`(찾아보기 노트) · `.tutor/progress.json`(진도) |
+| 학습 폴더 | `교재/`(장·절 교재) · `복습/`(찾아보기 노트) · `.tutor/progress.json`(진도) · `.tutor/절-나누기.md`(완성본이 있을 때 목차 분석) |
 | 문서 | `docs/PRD.md` · `docs/IA.md` · `docs/feature-spec.md` · `DESIGN.md`([DESIGN.md 규격](https://github.com/google-labs-code/design.md)) · `docs/clone-compare.md` |
 | 교재 내용 | [UIUX 프론트엔드 강의](https://github.com/joona0306/uiux-frontend-course) (커밋 `440cef3`) → 풀스택·운영은 [tumblbug-study](https://github.com/joona0306/tumblbug-study) (커밋 `816c14d`) → 둘 다 없으면 공식 문서 |
 | 화면 확인 | Claude in Chrome, 보조로 Playwright MCP (`.mcp.json`) |
