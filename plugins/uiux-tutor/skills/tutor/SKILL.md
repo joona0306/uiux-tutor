@@ -31,6 +31,7 @@ disable-model-invocation: true
 ```
 학습 폴더/
 ├─ .tutor/progress.json          진도 파일
+├─ .tutor/절-나누기.md            완성본이 있을 때: 절마다 옮길 파일·줄과 중간 코드 (목차 분석)
 ├─ 교재/                          README(교재 읽는 법) + <장>장-<이름>/(장 목차 README + <번호>절-<이름>/README.md: 개념 · 따라 하기)
 ├─ 복습/                          README(장 목록) + <장>장-<이름>.md (한 줄 뜻·쓴 곳·교재 링크)
 └─ <project_dir>/                 docs/(PRD·IA·기능명세서) · DESIGN.md · 코드

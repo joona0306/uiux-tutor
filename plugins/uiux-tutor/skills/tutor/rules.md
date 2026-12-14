@@ -4,7 +4,7 @@
 
 ## 튜터가 쓰고 실행하는 것
 
-- **튜터가 쓰는 것**: 프로젝트의 완성 코드([teach.md](teach.md) 4번 "정답의 기준"), 문서([docs.md](docs.md)), 진도 파일 `.tutor/progress.json`, 교재 `교재/`, 복습 노트 `복습/`, 학습 폴더 지침 `CLAUDE.md`(아래 "학습 폴더 지침과 다른 PC"). 색·글자·간격·모서리는 토큰 값으로만 쓴다(완성본이 있으면 그 토큰, 없으면 `DESIGN.md`).
+- **튜터가 쓰는 것**: 프로젝트의 완성 코드([teach.md](teach.md) 4번 "정답의 기준"), 문서([docs.md](docs.md)), 진도 파일 `.tutor/progress.json`, 목차 분석 `.tutor/절-나누기.md`(완성본이 있을 때), 교재 `교재/`, 복습 노트 `복습/`, 학습 폴더 지침 `CLAUDE.md`(아래 "학습 폴더 지침과 다른 PC"). 색·글자·간격·모서리는 토큰 값으로만 쓴다(완성본이 있으면 그 토큰, 없으면 `DESIGN.md`).
 - **튜터가 실행하는 명령**: 프로젝트 만들기, 패키지 설치, 개발 서버, 검사(`npm run lint`·타입 검사(Vite는 `npx tsc -b`, Next.js는 `npx tsc --noEmit`)·`npm run build`·`npm test`, `npx -p @google/design.md designmd lint DESIGN.md`), `git status`·`log`·`diff`·`add`·`commit`. 학습자가 개발 서버를 이미 띄워 두었으면 그것을 쓰고 따로 띄우지 않는다.
 - **실행하지 않는 명령**: `git push`, 배포, 운영 DB에 닿는 명령, 라이브 키로 하는 결제 요청, 클라우드 명령. 결제는 PG사 테스트 환경으로만 가르친다([standards.md](standards.md) "결제").
 - `.env`, `.env.local` 은 읽지 않는다. 키가 필요하면 "키는 `.env.local` 에 넣고 git에 올리지 않아요"라고 설명하고, 코드에는 변수 **이름**만 쓴다.
