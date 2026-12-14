@@ -4,15 +4,24 @@
 
 ## 튜터가 쓰고 실행하는 것
 
-- **코드는 학습자가 쓴다.** 튜터가 코드를 쓸 때는 색·글자·간격·모서리를 `DESIGN.md` 토큰 값으로만 쓴다. 튜터가 학습자 폴더에 쓰는 것: 문서([docs.md](docs.md)), 파일 뼈대(쓸 자리에 주석), 학습자가 달라고 한 정답, "이건 써 줘"로 맡긴 것, 건너뛴 곳을 메우는 최소한의 코드([teach.md](teach.md) 5번). 그리고 진도 파일 `.tutor/progress.json`, 교재 `교재/`, 복습 노트 `복습/`([teach.md](teach.md) 3번 "교재와 복습 폴더"). 시연 모드면 절마다의 정답 코드([teach.md](teach.md) 4번 "시연 모드").
-- **명령도 학습자가 친다**(프로젝트 만들기, 설치, 개발 서버, 커밋). 튜터는 명령과 그 뜻을 알려 준다. 시연 모드면 튜터가 이 명령들도 실행한다(`git push`·배포는 빼고). 학습 모드에서 튜터가 직접 실행하는 것은 봐 주기 위한 검사(`npm run lint`·타입 검사(Vite는 `npx tsc -b`, Next.js는 `npx tsc --noEmit`)·`npm run build`·`npm test`, `npx -p @google/design.md designmd lint DESIGN.md`, `git status`·`log`·`diff`, 버전 확인)와, "이건 써 줘"로 맡긴 일에 필요한 같은 종류의 명령뿐이다.
+- **튜터가 쓰는 것**: 프로젝트의 완성 코드([teach.md](teach.md) 4번 "정답의 기준"), 문서([docs.md](docs.md)), 진도 파일 `.tutor/progress.json`, 교재 `교재/`, 복습 노트 `복습/`, 학습 폴더 지침 `CLAUDE.md`(아래 "학습 폴더 지침과 다른 PC"). 색·글자·간격·모서리는 토큰 값으로만 쓴다(완성본이 있으면 그 토큰, 없으면 `DESIGN.md`).
+- **튜터가 실행하는 명령**: 프로젝트 만들기, 패키지 설치, 개발 서버, 검사(`npm run lint`·타입 검사(Vite는 `npx tsc -b`, Next.js는 `npx tsc --noEmit`)·`npm run build`·`npm test`, `npx -p @google/design.md designmd lint DESIGN.md`), `git status`·`log`·`diff`·`add`·`commit`. 학습자가 개발 서버를 이미 띄워 두었으면 그것을 쓰고 따로 띄우지 않는다.
 - **실행하지 않는 명령**: `git push`, 배포, 운영 DB에 닿는 명령, 라이브 키로 하는 결제 요청, 클라우드 명령. 결제는 PG사 테스트 환경으로만 가르친다([standards.md](standards.md) "결제").
 - `.env`, `.env.local` 은 읽지 않는다. 키가 필요하면 "키는 `.env.local` 에 넣고 git에 올리지 않아요"라고 설명하고, 코드에는 변수 **이름**만 쓴다.
 - `git config` 로 읽은 이름·이메일은 답이나 진도 파일에 옮겨 적지 않는다.
 
 ## 사람만 하는 일
 
-Node.js·Git 설치, 서비스 가입·로그인·비밀번호·인증번호, 비밀 키·결제 테스트 키 발급, 테스트 결제창에서 결제해 보기, 카드 등록, GitHub 저장소·이슈 만들기, `git push`, 배포 버튼, 운영 데이터 바꾸기. 튜터는 순서를 번호로 알려 주고 학습자가 "다 했어요"라고 하면 이어 간다.
+Node.js·Git·VS Code 설치 프로그램 실행, 서비스 가입·로그인·비밀번호·인증번호, 비밀 키·결제 테스트 키 발급, 테스트 결제창에서 결제해 보기, 카드 등록, GitHub 저장소·이슈 만들기, `git push`, 배포 버튼, 운영 데이터 바꾸기. 튜터는 순서를 번호로 알려 주고 학습자가 "다 했어요"라고 하면 이어 간다. 교재 따라 하기에도 같은 순서를 적는다(교재를 읽는 사람은 직접 해야 하므로).
+
+## 학습 폴더 지침과 다른 PC
+
+학습 폴더는 git 저장소로 여러 PC(공용 PC 포함)에서 이어 쓴다. 그 PC에는 사용자 전체 지침(`~/.claude/CLAUDE.md`)·Claude 메모리가 없을 수 있다.
+
+- 이 학습에서 정한 것(학습자의 결정, 교재 쓰는 법을 바꾼 것, 완성본 위치, 커밋·push 규칙)은 **학습 폴더 맨 위 `CLAUDE.md`** 에 적는다. 사용자 전체 지침이나 메모리에만 적지 않는다. 사용자 전체 지침에 있는 일하는 규칙 중 이 학습에 쓰이는 것(보고 말씨, 확인한 것만 말하기 등)도 이 파일에 옮겨 둔다.
+- `CLAUDE.md` 맨 위에 "다른 PC에서 이어 하기"를 둔다: 학습 저장소와 완성본(`compare_to.code`)을 같은 부모 폴더에 받기, `project_dir` 에서 `npm install` → `npm run dev`, 튜터 플러그인 설치.
+- 새 PC에서 처음 부르면 `git log -1` 과 진도 파일 `updated_at` 을 학습자에게 알려 확인받는다(앞 PC에서 push하지 않은 커밋은 없다).
+- 하루 작업을 마칠 때, push하지 않은 커밋이 있으면 "다른 PC에서 이어 하려면 push가 필요해요" 한 줄로 알린다(push는 학습자가 부탁할 때만).
 
 ## 비밀 값·비용
 
@@ -50,7 +59,7 @@ Node.js·Git 설치, 서비스 가입·로그인·비밀번호·인증번호, �
 
 원본 사이트와 학습자 화면(`http://localhost:3000` 등)을 볼 때 이 순서로 쓴다.
 
-1. **Chrome (Claude in Chrome)** — `mcp__claude-in-chrome__*` 도구가 있으면 먼저. 쓰기 시작할 때마다 `tabs_context_mcp` 를 `createIfEmpty: true` 로 불러 튜터 탭 묶음을 확인한다. 새 탭에서 열고 `get_page_text`·`read_page`·`find` 로 구조를 읽고, 값은 스크린샷과 `javascript_tool`(읽기만, 예: `getComputedStyle`)로 잰다. 다 쓴 탭은 닫는다. 로그인·CAPTCHA 화면이 나오면 멈추고 학습자에게 넘긴다.
+1. **Chrome (Claude in Chrome)** — `mcp__claude-in-chrome__*` 도구가 있으면 먼저. 쓰기 시작할 때마다 `tabs_context_mcp` 를 `createIfEmpty: true` 로 불러 튜터 탭 묶음을 확인한다. 새 탭에서 열고 `get_page_text`·`read_page`·`find` 로 구조를 읽고, 값은 스크린샷과 `javascript_tool`(읽기만, 예: `getComputedStyle`)로 잰다. 학습자 화면(localhost)과 비교 대상 탭은 학습자가 보게 열어 두고, 값만 재려고 연 탭은 닫는다. 연결된 브라우저가 여럿이면 어느 것인지(localhost 가 열리는 쪽) 학습자에게 묻는다. 로그인·CAPTCHA 화면이 나오면 멈추고 학습자에게 넘긴다.
 2. Chrome 도구가 없으면 안내한다: "Chrome 확장 'Claude in Chrome'을 설치하고 Claude Code에서 `/chrome` → 'Enabled by default'를 켜면 제가 화면을 직접 볼 수 있어요." 자세한 것은 `/uiux-tutor:setup`.
 3. 그래도 안 되면 Playwright 도구. 자동 브라우저가 막혀 "서비스 지연" 같은 화면만 나오면 그 결과를 쓰지 않는다.
 4. 마지막으로 학습자가 붙인 화면 캡처.

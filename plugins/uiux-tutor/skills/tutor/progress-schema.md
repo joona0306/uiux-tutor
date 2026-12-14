@@ -10,7 +10,6 @@
   "title": "대한민국 구석구석 클론",
   "kind": "clone",
   "start": "react",
-  "mode": "학습",
   "site": {
     "name": "대한민국 구석구석",
     "url": "https://korean.visitkorea.or.kr",
@@ -46,16 +45,15 @@
 
 - `title`: 상태 줄에 보일 이름(클론이면 "원본 이름 클론", 내 주제면 가상 이름).
 - `kind`: `"clone"` | `"own"`(추천으로 고른 것도 둘 중 하나). `start`: 출발점 `"html"` | `"js"` | `"react"` | `"next"` ([teach.md](teach.md) 1번).
-- `mode`: `"학습"`(기본, 없으면 학습) | `"시연"`. 시연이면 `다음` 에 튜터가 다음 절 정답을 구현한다([teach.md](teach.md) 4번 "시연 모드").
 - `site`: 클론만. `terms` 는 약관 확인 한 줄([rules.md](rules.md) "저작권"), `clone_name` 은 화면에 쓰는 가상 이름. 내 주제면 `null`.
 - `project_dir`: 학습 폴더 **안에** 만든 프로젝트 폴더. 학습 폴더에는 `.tutor/` 가 있어 `create-next-app` 이 그 자리에는 만들지 못하고, 진도 파일이 저장소에 섞이지 않게 하려는 것이다. 명령은 이 폴더에서 친다.
 - `docs`: 문서 위치(`project_dir` 안, `DESIGN.md` 는 맨 위). 없는 문서는 빼 둔다.
-- `chapters`: 교재 목차([teach.md](teach.md) 3번) 순서대로. `features` 는 기능명세서 번호, `status`: `todo` | `doing` | `done` | `skipped`, `pieces`: 끝낸 절(`"1절 색"`).
+- `chapters`: 교재 목차([teach.md](teach.md) 3번) 순서대로. `features` 는 기능명세서 번호, `status`: `todo` | `doing` | `done` | `skipped`, `pieces`: 끝낸 절(`"1절 색"`). 장마다 끝낸 절이 남아 `상태` 에서 얼마나 왔고 남았는지 보인다.
 - `current`: 지금 장의 `chapters` 번호(0부터).
 - `features`: 기능명세서 기능 수(`total`)와 ✅ 수(`done`).
 - `learned`: 설명한 지식 이름. 여기 있으면 다시 설명하지 않는다.
-- `tutor_wrote`: "이건 써 줘"나 건너뛰기로 튜터가 쓴 절. `skipped`: 건너뛴 장·절.
-- `compare_to`: 다 만든 완성본이 따로 있을 때의 비교 대상. `{ "url": "배포 주소", "code": "완성본 코드 폴더(학습 폴더 기준 경로)", "analysis": "분석 문서", "note": "한 줄" }`. 학습자가 "완성본은 <폴더>에 있어"라고 하면 적는다([teach.md](teach.md) 5번). 봐 주기의 화면 비교와 시연 모드 정답의 기준이 된다. 없으면 `null`(클론은 `site.url` 이 비교 대상).
+- `tutor_wrote`: 절 밖에서 튜터가 한 일 중 남길 것(문서를 고침, 교재 양식을 바꿈 등) 한 줄씩. `skipped`: 건너뛴 장·절.
+- `compare_to`: 다 만든 완성본이 따로 있을 때의 비교 대상. `{ "url": "배포 주소", "code": "완성본 코드 폴더(학습 폴더 기준 경로)", "analysis": "분석 문서", "note": "한 줄" }`. 학습자가 "완성본은 <폴더>에 있어"라고 하면 적는다([teach.md](teach.md) 5번). 정답과 화면 비교의 기준이 된다([teach.md](teach.md) 4번 "정답의 기준"). 없으면 `null`(클론은 `site.url` 이 비교 대상).
 
 ## 첫 줄과 상태 줄
 
@@ -65,6 +63,8 @@
 - 상태 줄은 같은 앞부분에 대화·5시간·주간 사용량을 붙인다(`hooks/status.tsx`).
 
 ## 예전 진도 파일
+
+3.x 진도 파일의 `mode` 칸(`"학습"`·`"시연"`)은 4.0부터 쓰지 않는다. 있으면 다음에 저장할 때 뺀다.
 
 `version` 이 3이 아니면 2.x 이하 튜터의 파일이다. 처음 읽을 때 한 번만:
 
