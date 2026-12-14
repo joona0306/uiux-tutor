@@ -10,6 +10,7 @@
   "title": "대한민국 구석구석 클론",
   "kind": "clone",
   "start": "react",
+  "team": false,
   "site": {
     "name": "대한민국 구석구석",
     "url": "https://korean.visitkorea.or.kr",
@@ -44,7 +45,7 @@
 ## 항목
 
 - `title`: 상태 줄에 보일 이름(클론이면 "원본 이름 클론", 내 주제면 가상 이름).
-- `kind`: `"clone"` | `"own"`(추천으로 고른 것도 둘 중 하나). `start`: 출발점 `"html"` | `"js"` | `"react"` | `"next"` ([teach.md](teach.md) 1번).
+- `kind`: `"clone"` | `"own"`(추천으로 고른 것도 둘 중 하나). `start`: 출발점 `"html"` | `"js"` | `"react"` | `"next"` ([teach.md](teach.md) 1번). `team`: 팀으로 만들면 `true`(없으면 혼자) — git·이슈를 가르치는 장이 갈린다([teach.md](teach.md) 3번).
 - `site`: 클론만. `terms` 는 약관 확인 한 줄([rules.md](rules.md) "저작권"), `clone_name` 은 화면에 쓰는 가상 이름. 내 주제면 `null`.
 - `project_dir`: 학습 폴더 **안에** 만든 프로젝트 폴더. 학습 폴더에는 `.tutor/` 가 있어 `create-next-app` 이 그 자리에는 만들지 못하고, 진도 파일이 저장소에 섞이지 않게 하려는 것이다. 명령은 이 폴더에서 친다.
 - `docs`: 문서 위치(`project_dir` 안, `DESIGN.md` 는 맨 위). 없는 문서는 빼 둔다.
